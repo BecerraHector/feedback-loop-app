@@ -20,8 +20,13 @@ A UX design project focused on standardizing and streamlining the oral presentat
 - [4. Scope Phase](#4-scope-phase)
   - [4.1 Customer Journey Map](#41-customer-journey-map)
 
-- [5. Skeleton Phase](#5-skeleton-phase)
-  - [5.1 Low-Fidelity Wireframes](#51-low-fidelity-wireframes)
+- [5. Structure Phase](#5-structure-phase)
+  - [5.1 Navigation Flow](#51-navigation-flow)
+
+- [6. Skeleton Phase](#6-skeleton-phase)
+  - [6.1 Low-Fidelity Wireframes](#61-low-fidelity-wireframes)
+
+- [AI Usage Log](./AI_USAGE_LOG.md)
 
 ---
 
@@ -130,9 +135,31 @@ key journey stages:
 
 ---
 
-## 5. Skeleton Phase
+## 5. Structure Phase
 
-### 5.1 Low-Fidelity Wireframes
+### 5.1 Navigation Flow
+
+The Loop navigation flow follows the evaluation cycle from end to end: the
+instructor signs in, scores a presentation live while the AI drafts feedback, and
+publishes it; the student then receives the results, works through the action plan,
+and confirms it before the next presentation — which loops back into a new live
+evaluation.
+
+The diagram below is the flow implemented in the prototype:
+
+- **Access** — sign in and account creation.
+- **Live evaluation** — rubric scoring with a live weighted grade, quick notes and AI feedback drafting.
+- **AI feedback review** — the instructor reviews, regenerates or publishes the feedback.
+- **Student results** — grade, AI summary and the action plan built from the lowest-scoring criteria.
+- **Cycle closure** — the student confirms the previous action plan; only then can the next presentation start.
+
+![Navigation flow](./assets/navigation-flow.png)
+
+---
+
+## 6. Skeleton Phase
+
+### 6.1 Low-Fidelity Wireframes
 
 Low-fidelity wireframes were developed to define the structural skeleton of Loop across six core user flows. The goal was to distribute information across each screen for both user roles — instructor and student — keeping interaction patterns simple and friction minimal before committing to visual design.
 
