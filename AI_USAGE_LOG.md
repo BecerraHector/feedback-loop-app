@@ -181,26 +181,3 @@ prototype. They are declared here for transparency.
 | --- | --- | --- |
 | Mermaid diagrams (overview, instructor, student) | AI (OpenCode + Figma MCP) | Internal analysis |
 | Screen audit and missing-link detection | AI | Internal analysis |
-
-## 8. Team declaration
-
-We declare that the decisions documented in §5 were made and verified by the team,
-that the rationale of each one is defensible without the tool, and that the
-artifacts listed in §4 as not assisted received no AI assistance.
-
-| Member | Signature | Date |
-| --- | --- | --- |
-| Héctor Becerra | | |
-| Emilio Jaramillo | | |
-| Yasmin Hernández | | |
-
-## 9. Minimum delivery checklist
-
-- [x] Hand sketches attached as PDF in `documents/bocetos/`.
-- [x] Low-fi documented in the project repository (`documents/Low-fi wireframes.pdf`).
-- [x] General instruction and AI output for the six artifacts.
-- [x] Artifact inventory and team signatures.
-- [x] Claude Code date and model verified against the local log (2026-11-11).
-- [ ] Review the decisions in §5 and confirm they are defensible without AI.
-- [ ] Move this document and the sketches into the `feedback-loop-app` repository.
-- [ ] Final frame screenshot per artifact (optional; reinforcement only).
