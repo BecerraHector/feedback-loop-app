@@ -139,21 +139,86 @@ key journey stages:
 
 ### 5.1 Navigation Flow
 
-The Loop navigation flow follows the evaluation cycle from end to end: the
-instructor signs in, scores a presentation live while the AI drafts feedback, and
-publishes it; the student then receives the results, works through the action plan,
-and confirms it before the next presentation — which loops back into a new live
-evaluation.
+Loop is delivered as **one main flow and two secondary flows**, 20 screens in
+total, every one of them wired in the prototype. The flows share screens instead
+of duplicating them: the evaluation cycle opens the instructor's evaluation list
+and the student's practice plan, and both return to where they started.
 
-The diagram below is the flow implemented in the prototype:
+| Flow | Role | Screens |
+| --- | --- | --- |
+| 1 · Evaluation cycle — main | Instructor → student → instructor | `A1` `A2` `01a` `01` `01b` `01c` `02a` `02` `03a` `03b` |
+| 2 · Create evaluation — secondary | Instructor | `E1` `E2` `E3` `E3b` `E4` `E5` |
+| 3 · Verified practice — secondary | Student | `04` `05` `06` `07` |
 
-- **Access** — sign in and account creation.
-- **Live evaluation** — rubric scoring with a live weighted grade, quick notes and AI feedback drafting.
-- **AI feedback review** — the instructor reviews, regenerates or publishes the feedback.
-- **Student results** — grade, AI summary and the action plan built from the lowest-scoring criteria.
-- **Cycle closure** — the student confirms the previous action plan; only then can the next presentation start.
+#### Flow 1 · Evaluation cycle (main)
 
-![Navigation flow](./assets/navigation-flow.png)
+The instructor signs in and prepares the session before starting it: `A1 → 01a → 01`.
+During the presentation the rubric produces a live weighted grade while the quick
+notes feed the AI draft (`01 → 01b → 01c`). Publishing returns a delivery
+confirmation (`02a`), and only then the student sees the results (`02`).
+
+From the results panel the student reaches the cycle closure (`03a`). The closure
+stays locked while the action plan is pending, and the verified practice flow is
+the way to complete it. When the verifiable tasks are verified, the closure
+unlocks (`03b`) and **Start Presentation 3** returns to the instructor's
+preparation screen, closing the cycle.
+
+<img width="900" alt="Flow 1 · Evaluation cycle" src="./assets/navigation-flow.png" />
+
+Two details of this diagram:
+
+- `A2 → 02` is dashed on purpose: a new student account lands on the results panel
+  because the student home screen is not part of this delivery.
+- Practice enters the cycle twice, from the results panel (`02 → 04`) and from the
+  locked closure (`03a → 04`), and returns through the practice result (`07 → 03b`).
+
+#### Flow 2 · Create evaluation (secondary)
+
+The evaluation list is the hub of the instructor's work: `01a` and `02a` both
+return to it, and it is where a new evaluation starts. The builder is linear and
+keeps a draft at any point: details (`E2`), rubric (`E3`), add criterion (`E3b`),
+review and publish (`E4`). Publishing produces `E5`, which offers the three exits
+that matter — review what was published, create another, or continue into the live
+session (`E5 → 01a`).
+
+<img width="680" alt="Flow 2 · Create evaluation" src="./assets/create-evaluation-flow.png" />
+
+#### Flow 3 · Verified practice (secondary)
+
+The student starts from the plan (`04`), records the rehearsal (`05`), and the AI
+analyses the audio (`06`). The result (`07`) reports the five measurements —
+duration, pace, pauses, fillers and volume — mapped to the two criteria they can
+evidence, *Tono de voz* and *Manejo del tiempo*. Only the tasks the recording can
+prove count as verified; *practise looking at the audience* stays self-declared.
+The result offers to repeat the practice or to go to the cycle closure (`07 → 03b`).
+
+<img width="520" alt="Flow 3 · Verified practice" src="./assets/verified-practice-flow.png" />
+
+#### Flows left out, and why
+
+Three flows explored in low fidelity were not carried into high fidelity. They are
+designed and documented in Figma, in the section *Fuera de alcance · ON, MT, AV*,
+but deliberately excluded from the delivery:
+
+| Excluded flow | Screens | Why |
+| --- | --- | --- |
+| Instructor onboarding with automatic course assignment | `D1`–`D4` | Institutional email validation and course assignment belong to the institution's platform, not to Loop. Access is already covered by `A1`/`A2`. |
+| Schedule a review meeting | `R1`–`R4` | Depends on an academic calendar integration that the project does not build. The student's need is served by the action plan and the verified practice. |
+| Publish availability | `H1`–`H3` | Only exists to feed the previous flow: without meetings there is nothing to schedule against. |
+
+Cutting them keeps the delivery on the flow that carries the value proposition:
+the instructor closes the evaluation faster, and the student leaves with something
+to act on.
+
+#### Prototype limitations
+
+Declared on purpose, because the prototype is an interaction model and not a
+product:
+
+- The task rows in the action plan still toggle on click, including the verifiable
+  ones. Verification is represented by the practice flow, not enforced on the rows.
+- There is no role selector: `A1` enters as instructor and `A2` as student.
+- `A2 → 02` is the only hard jump left, until the student home screen exists.
 
 ---
 
@@ -161,9 +226,9 @@ The diagram below is the flow implemented in the prototype:
 
 ### 6.1 Low-Fidelity Wireframes
 
-Low-fidelity wireframes were developed to define the structural skeleton of Loop across six core user flows. The goal was to distribute information across each screen for both user roles — instructor and student — keeping interaction patterns simple and friction minimal before committing to visual design.
+Low-fidelity wireframes were developed to define the structural skeleton of Loop across the user flows identified in the scope phase. The goal was to distribute information across each screen for both user roles — instructor and student — keeping interaction patterns simple and friction minimal before committing to visual design.
 
-The six flows covered are:
+During the skeleton phase six flows were explored:
 
 1. **Access** — login and account creation for both roles.
 2. **Live evaluation and feedback loop** — rubric-based scoring during the presentation, AI-assisted feedback drafting, instructor review, student results panel, and action plan confirmation.
@@ -172,19 +237,33 @@ The six flows covered are:
 5. **Schedule a review meeting** — student-side flow to book a feedback session with the instructor.
 6. **Publish availability** — instructor-side flow to define and publish available time slots.
 
+High fidelity kept the flow that carries the value proposition plus two supporting
+flows, and left three modules out. Each decision is justified in
+[5.1 Navigation Flow](#51-navigation-flow), so the scope reads without opening the
+low-fi file:
+
+| Low-fi flow | Delivered in HD |
+| --- | --- |
+| 1 · Access | Yes, as the entry of the evaluation cycle |
+| 2 · Live evaluation and feedback loop | Yes, as the main flow, extended with the verified practice flow |
+| 3 · Instructor registration with automatic course assignment | No |
+| 4 · Create evaluation | Yes |
+| 5 · Schedule a review meeting | No |
+| 6 · Publish availability | No |
+
 📁 **[Low-Fi Wireframes — Loop (Figma)](https://www.figma.com/design/m44jvVsws0cxG8fcQMYW4v/UX-PROYECTO?node-id=125-2&p=f&t=2IZgIh1wqaPZKGi5-0)**
 
 📄 **[Low-Fi Wireframes — Loop (PDF)](documents/Low-fi%20wireframes.pdf)**
 
-#### Flow 2 · Live evaluation (instructor)
+#### Evaluation cycle · Live evaluation (instructor)
 
 <img width="1920" height="1080" alt="Wireframe — Live Evaluation" src="assets/images/wireframe-live-evaluation.png" />
 
-#### Flow 2 · Results panel (student)
+#### Evaluation cycle · Results panel (student)
 
 <img width="1920" height="1080" alt="Wireframe — Results Panel" src="assets/images/wireframe-results-panel.png" />
 
-#### Flow 4 · Rubric builder (instructor)
+#### Create evaluation · Rubric builder (instructor)
 
 <img width="1920" height="1080" alt="Wireframe — Rubric Builder" src="assets/images/wireframe-rubric-builder.png" />
 

@@ -20,18 +20,21 @@ This document covers **Milestone 1**.
 
 | Tool | Access | Model | Artifacts assisted |
 | --- | --- | --- | --- |
-| OpenCode + Figma MCP | Remote server `mcp.figma.com` | DeepSeek V4.1 Flash 1017 | Internal analysis only (see §7) |
+| OpenCode + Figma MCP | Remote server `mcp.figma.com` | DeepSeek V4.1 Flash | HD-06, HD-07 and internal analysis (see §7) |
 | Claude Code + MCP | Figma MCP (official plugin) | Claude Opus 5.5 (`claude-opus-5-5`) | HD-01 to HD-05, SYS-01 |
 | Mermaid CLI (local) | `@mermaid-js/mermaid-cli` | — | Internal analysis only (see §7) |
 
 > Local log of the Claude Code session: 2026-11-11, 46 `use_figma` calls and 11 screenshots.
+> Second session, 2026-12-15, on OpenCode + Figma MCP: the verified practice
+> screens and the two bridge screens (HD-06, HD-07) were implemented in the same
+> file, after the scope review requested in the course feedback.
 
 ## 3. Our own process before Figma
 
 Our own work existed before, and outside of, any AI assistance:
 
 1. **Hand sketches** of the main feature screens, produced in class on paper (`documents/bocetos/`). The application was first conceived **for mobile**.
-2. **Low-fi wireframes** in Figma (page `Lo-fi Wireframes`): scope redefined to the **six flows** of the prototype, already on desktop. Documented in the project repository: [`documents/Low-fi wireframes.pdf`](documents/Low-fi%20wireframes.pdf) (27 annotated boards).
+2. **Low-fi wireframes** in Figma (page `Lo-fi Wireframes`): scope redefined to **six flows**, already on desktop. Documented in the project repository: [`documents/Low-fi wireframes.pdf`](documents/Low-fi%20wireframes.pdf) (27 annotated boards).
 3. **HD** built on top of the low-fi, not on the sketches. The visual design of the screens is the team's; AI assistance was limited to implementing their logic in the prototype (variables, interactions and states).
 
 **Why the device changed:** on the course instructor's recommendation. The text
@@ -53,6 +56,11 @@ Between the sketches and the low-fi, the team reduced the scope by its own decis
 The sketches cover **screens**, not the path between them. The navigation flow was
 produced afterwards by the team, when ordering those screens in the prototype.
 
+After the course feedback, the high-fidelity scope was narrowed to **three flows**
+out of the six explored in low fidelity. The exclusions and their justification are
+documented in the project README, section 5.1. The six low-fi flows are kept as
+exploration evidence.
+
 Evidence: original PDFs in `documents/bocetos/` and the `Lo-fi Wireframes` page.
 
 ## 4. Artifact inventory
@@ -64,11 +72,14 @@ Evidence: original PDFs in `documents/bocetos/` and the `Lo-fi Wireframes` page.
 | HD-03 | Results panel (`02`) | Yes | Prototype logic (variables, interactions, states) |
 | HD-04 | Cycle closure (`03a`, `03b`) | Yes | Prototype logic (variables, interactions, states) |
 | HD-05 | Access (`A1`, `A2`) | Yes | Prototype logic (variables, interactions, states) |
+| HD-06 | Verified practice (`04`–`07`) | Yes | Prototype logic (variables, interactions, states) |
+| HD-07 | Bridge screens (`01a`, `02a`) | Yes | Prototype logic (variables, interactions, states) |
 | SYS-01 | Components and variables | Yes | Prototype logic (variables, interactions, states) |
 | BOC-01 | Hand sketches (class) | No | — |
 | RES-01 | Research, benchmark, personas | No | — |
 | CAN-01 | Problem and value proposition canvas | No | — |
 | FLW-01 | Navigation flow (original, 5 screens) | No | Team's own production |
+| FLW-02 | Navigation flow delivered with the README (§5.1) | Yes | Mermaid layout and source; the team defined and validated the flows |
 | LOFI-01 | Low-fi wireframes (six flows) | No | — |
 
 ## 5. Decision trace
@@ -147,6 +158,34 @@ The written decision is the main evidence; the screenshot is reinforcement, not 
 
 **Evidence:** final frame screenshot (optional).
 
+### HD-06 · Verified practice (`04`, `05`, `06`, `07`)
+
+**General instruction:** Implement the verified practice flow: a plan with verifiable tasks, a recording screen, metrics computed from the recording, and a result that closes the cycle only when the verifiable tasks are proven.
+**What the AI produced:** A first version that scored every rubric criterion from the recording and let any task be ticked by hand, which contradicted the course requirement that closure depends on verification.
+
+| # | Team decision | Outcome | Rationale |
+| --- | --- | --- | --- |
+| 1 | Metrics limited to what the audio can evidence | Corrected | Duration, pace, pauses, fillers and volume can be measured; subject mastery cannot. The five metrics feed only "Tono de voz" and "Manejo del tiempo". |
+| 2 | Thresholds fixed by the team, not suggested by the AI | Corrected | 5:00–7:00 min, 120–150 ppm, at most 6 pauses over 2 s, at most 5 fillers and at least 85% volume are course rules; the AI only reports the measurement. |
+| 3 | Only mechanisable tasks close the cycle | Corrected | "Rehearse out loud" and "time the sections" are verified from the recording; "practise looking at the audience" stays self-declared and is labelled as such. |
+| 4 | Automatic 2.5 s step from analysing to result, with click as fallback | Corrected | The interactivity API rejected the timeout on the review actions; it was rebuilt with the legacy reaction setter and kept a click trigger so the flow never blocks. |
+
+**Evidence:** final frame screenshot (optional).
+
+### HD-07 · Bridge screens (`01a`, `02a`)
+
+**General instruction:** Remove the abrupt jumps between roles and contexts detected in the course feedback, without adding new flows.
+**What the AI produced:** A proposal to route every seam through a single intermediate screen, which mixed instructor preparation with student confirmation.
+
+| # | Team decision | Outcome | Rationale |
+| --- | --- | --- | --- |
+| 1 | An instructor preparation screen before the live class | Accepted | Signing in used to drop the instructor into a class already in progress; `01a` shows the start checklist, the notes for the AI and the waiting room, mirroring the student's preparation screen. |
+| 2 | A publication confirmation before the student panel | Accepted | Publishing jumped from the instructor's review straight into the student's results; `02a` confirms what was published and who received it before showing the other role's side. |
+| 3 | One bridge screen for the closure instead of a third closure screen | Rejected | A `03c` would have duplicated the closure state; routing `03a`, `03b` and `E5` into `01a` reuses one screen and keeps a single source of truth. |
+| 4 | Re-point "Finish & next" to the next evaluation in the list | Corrected | It was a defect rather than a seam: finishing one student's evaluation landed on that student's results instead of the next student. |
+
+**Evidence:** final frame screenshot (optional).
+
 ### SYS-01 · Components and variables
 
 **General instruction:** Keep the logic in variables and clone variants while preserving their references.
@@ -159,6 +198,20 @@ The written decision is the main evidence; the screenshot is reinforcement, not 
 | 3 | Inspect with `skipInvisibleInstanceChildren = false` | Corrected | By default the API hides invisible children of instances, and the hover layers could not be found. |
 
 **Evidence:** final frame screenshot (optional).
+
+### FLW-02 · Navigation flow delivered with the README
+
+**General instruction:** Turn the wired prototype into navigation diagrams that a reviewer can compare against Figma, covering the three delivered flows.
+**What the AI produced:** A single diagram with the three flows side by side; at README width the labels became unreadable and the closure edges crossed the whole canvas.
+
+| # | Team decision | Outcome | Rationale |
+| --- | --- | --- | --- |
+| 1 | One diagram per flow instead of a single combined diagram | Corrected | With 20 screens the single diagram was unreadable once scaled to README width; splitting by flow keeps every label legible. |
+| 2 | Node labels use the prototype screen IDs (`01a`, `E3b`, `04`…) | Accepted | A reviewer can match every node to a Figma frame without a legend. |
+| 3 | The three out-of-scope modules stay out of the diagrams as a written note | Rejected | Drawing them as disconnected nodes would suggest they are implemented. |
+| 4 | Cross-flow entries drawn as dashed pills, never as duplicated screens | Accepted | A screen keeps a single node and a single owner; the exit and re-entry between flows stay explicit. |
+
+**Evidence:** `assets/navigation-flow.png`, `assets/create-evaluation-flow.png` and `assets/verified-practice-flow.png` in the project repository; the Mermaid sources live in `flujo-navegacion/`.
 
 ## 6. Artifacts without AI assistance
 
@@ -173,9 +226,10 @@ Explicit declaration, by milestone restriction:
 ## 7. Assisted internal analysis (not delivered as an artifact)
 
 During preparation, navigation diagrams were generated in Mermaid for the team's
-internal use, with AI assistance based on the Figma file. **They are not delivered
-as FLW-01**: their purpose was to detect missing connections and validate the
-prototype. They are declared here for transparency.
+internal use, with AI assistance based on the Figma file. Only one of them is
+delivered: the diagram in the README (§5.1), declared as **FLW-02**. The rest are
+kept off the delivery: their purpose was to detect missing connections and validate
+the prototype. They are declared here for transparency.
 
 | Activity | Assistance | Use |
 | --- | --- | --- |
