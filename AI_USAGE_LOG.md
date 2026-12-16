@@ -211,7 +211,7 @@ The written decision is the main evidence; the screenshot is reinforcement, not 
 | 3 | The three out-of-scope modules stay out of the diagrams as a written note | Rejected | Drawing them as disconnected nodes would suggest they are implemented. |
 | 4 | Cross-flow entries drawn as dashed pills, never as duplicated screens | Accepted | A screen keeps a single node and a single owner; the exit and re-entry between flows stay explicit. |
 
-**Evidence:** `assets/navigation-flow.png`, `assets/create-evaluation-flow.png` and `assets/verified-practice-flow.png` in the project repository; the Mermaid sources live in `flujo-navegacion/`.
+**Evidence:** `assets/navigation-flow.png`, `assets/create-evaluation-flow.png` and `assets/verified-practice-flow.png` in the project repository; the Mermaid sources and the render script are in `documents/navigation-flow/`.
 
 ## 6. Artifacts without AI assistance
 

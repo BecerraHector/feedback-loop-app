@@ -1,0 +1,45 @@
+---
+title: Loop · Flow 2 · Create evaluation
+---
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Inter, Roboto, Helvetica, Arial, sans-serif",
+    "fontSize": "15px",
+    "lineColor": "#475569",
+    "textColor": "#0f172a",
+    "edgeLabelBackground": "#ffffff"
+  },
+  "flowchart": { "curve": "basis", "nodeSpacing": 45, "rankSpacing": 70, "padding": 12 }
+}}%%
+flowchart TB
+  X1(["01a / 02a · Instructor screens"])
+  E1["E1 · Course evaluations"]
+  E2["E2 · Details"]
+  E3["E3 · Rubric"]
+  E3B["E3b · Add criterion"]
+  E4["E4 · Review and publish"]
+  E5["E5 · Evaluation created"]
+  X2(["01a · Preparation"])
+
+  X1 -->|"Back to my evaluations"| E1
+  E1 -->|"Create evaluation"| E2
+  E2 -->|"Next: rubric"| E3
+  E2 -->|"Save draft / Cancel"| E1
+  E3 -->|"Add criterion"| E3B
+  E3 -->|"Next: review"| E4
+  E3B -->|"Close"| E3
+  E3B -->|"Cancel"| E3
+  E4 -->|"Edit details"| E2
+  E4 -->|"Edit rubric"| E3
+  E4 -->|"Save draft"| E1
+  E4 -->|"Publish evaluation"| E5
+  E5 -->|"View evaluation"| E4
+  E5 -->|"Create another"| E2
+  E5 -->|"Continue evaluation"| X2
+
+  classDef docente fill:#eff6ff,stroke:#1e3a8a,stroke-width:1.5px,color:#0f172a
+  classDef externo fill:#ffffff,stroke:#94a3b8,stroke-width:1.5px,stroke-dasharray:4 3,color:#475569
+
+  class E1,E2,E3,E3B,E4,E5 docente
+  class X1,X2 externo
