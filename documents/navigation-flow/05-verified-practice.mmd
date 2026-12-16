@@ -1,0 +1,37 @@
+---
+title: Loop · Flow 3 · Verified practice
+---
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Inter, Roboto, Helvetica, Arial, sans-serif",
+    "fontSize": "15px",
+    "lineColor": "#475569",
+    "textColor": "#0f172a",
+    "edgeLabelBackground": "#ffffff"
+  },
+  "flowchart": { "curve": "basis", "nodeSpacing": 45, "rankSpacing": 70, "padding": 12 }
+}}%%
+flowchart TB
+  X1(["02 · Results panel"])
+  N1["04 · Practice plan"]
+  N2["05 · Recording"]
+  N3["06 · Analysing"]
+  N4["07 · Practice result"]
+  X2(["03b · Closure · Enabled"])
+
+  X1 -->|"Practise"| N1
+  N1 -->|"Start recording"| N2
+  N1 -->|"Back to plan"| X1
+  N2 -->|"Stop recording"| N3
+  N2 -->|"Cancel"| N1
+  N3 -->|"2.5 s"| N4
+  N4 -->|"Practise again"| N2
+  N4 -->|"Back to plan"| X1
+  N4 -->|"Go to cycle closure"| X2
+
+  classDef estudiante fill:#f5f3ff,stroke:#4f46e5,stroke-width:1.5px,color:#0f172a
+  classDef externo fill:#ffffff,stroke:#94a3b8,stroke-width:1.5px,stroke-dasharray:4 3,color:#475569
+
+  class N1,N2,N3,N4 estudiante
+  class X1,X2 externo
