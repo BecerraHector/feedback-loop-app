@@ -2,64 +2,79 @@
 
 A UX design project focused on standardizing and streamlining the oral presentation evaluation process, enabling instructors to deliver structured feedback efficiently and students to act on it meaningfully.
 
----
-
 ## Index
 
 - [1. Introduction](#1-introduction)
-  - [1.1 The problem context](#11-the-problem-context)
-  - [1.2 The proposed solution](#12-the-proposed-solution)
-
-- [2. Team Members](#2-team-members)
-
-- [3. Strategy Phase](#3-strategy-phase)
-  - [3.1 Value Proposition Canvas](#31-value-proposition-canvas)
-  - [3.2 UX Personas](#32-ux-personas)
-  - [3.3 Benchmarking](#33-benchmarking)
-
-- [4. Scope Phase](#4-scope-phase)
-  - [4.1 Customer Journey Map](#41-customer-journey-map)
-
-- [5. Structure Phase](#5-structure-phase)
-  - [5.1 Navigation Flow](#51-navigation-flow)
-
-- [6. Skeleton Phase](#6-skeleton-phase)
-  - [6.1 Low-Fidelity Wireframes](#61-low-fidelity-wireframes)
-
-- [AI Usage Log](./AI_USAGE_LOG.md)
+  - [1.1. The Problem](#11-the-problem)
+  - [1.2. Our Solution](#12-our-solution)
+- [2. Team & Roles](#2-team--roles)
+- [3. Strategy](#3-strategy)
+  - [3.1. Value Proposition Canvas](#31-value-proposition-canvas)
+  - [3.2. UX Personas](#32-ux-personas)
+  - [3.3. Benchmarking](#33-benchmarking)
+- [4. Scope](#4-scope)
+  - [4.1. Customer Journey Map](#41-customer-journey-map)
+    - [4.1.1. Feedback Stage Interfaces](#411-feedback-stage-interfaces)
+- [5. Structure](#5-structure)
+  - [5.1. Navigation Flow](#51-navigation-flow)
+- [6. Skeleton](#6-skeleton)
+  - [6.1. Low-Fi Wireframes](#61-low-fi-wireframes)
+- [7. Surface](#7-surface)
+  - [7.1. Interface Evolution](#71-interface-evolution)
+  - [7.2. Results of the Expert Review](#72-results-of-the-expert-review)
+  - [7.3. High Definition Interfaces](#73-high-definition-interfaces)
+- [8. Annex](#8-annex)
+- [9. AI Usage Log](#9-ai-usage-log)
 
 ---
 
 ## 1. Introduction
 
-### 1.1 The problem context
+### 1.1. **The Problem**
+
+> Which criterion did I fail?
+> Why did I get a 4.5 if I prepared the same as last time?
+> What do I change before the next presentation?
 
 Feedback on oral presentations arrives late and scattered — rubric scores on spreadsheets, handwritten notes, and follow-up emails rarely reach students in a way they can act on. Even when feedback is delivered, students struggle to connect a low score to a concrete action they should change in their next presentation. The cycle never closes: the same mistakes repeat across deliveries and neither instructor nor student can easily verify whether improvement actually occurred.
 
 > *"As a student who received a low grade on my first presentation, I need to see exactly which criterion I failed and what I should do differently next time, so I don't repeat the same mistake without realising it."*
 
-### 1.2 The proposed solution
+---
 
-Loop is a UX design project that addresses the feedback loop between instructor and student during oral evaluations. The solution focuses on two parallel surfaces:
+### 1.2. **Our Solution**
 
-- **For instructors:** a streamlined, rubric-based evaluation flow that allows them to score criteria and attach specific comments during or immediately after a presentation, minimising the administrative overhead of grading.
-- **For students:** a clear, criterion-level feedback view that shows exactly what failed, what a concrete corrective action looks like, and whether performance improved compared to a previous evaluation.
+Loop is a UX design project that addresses the feedback loop between instructor and student during oral evaluations. The solution focuses on two parallel surfaces, connected by the same cycle.
+
+#### 🎒 **For instructors: an evaluation that costs one session**
+
+- Rubric scoring during the presentation, with a live weighted grade and a counter of how many criteria are already complete.
+- Quick notes that the AI turns into a draft, which the instructor reviews, regenerates or edits before publishing. **The AI writes, the instructor decides.**
+- One preparation screen before the session starts: the rubric, the notes for the AI, the waiting room and the order of the class.
+
+#### 📈 **For students: feedback that becomes a next step**
+
+- A results panel that shows the grade next to the AI summary and the criteria that scored lowest.
+- An action plan built from those criteria, with tasks that are either **verified with practice** or self-declared.
+- A verified practice flow that records a rehearsal, measures it, and only then unlocks the next presentation.
 
 The primary design emphasis is placed on facilitating the instructor's evaluation process, with the student-facing feedback experience designed to translate rubric results into actionable next steps.
 
 ---
 
-## 2. Team Members
+## 2. Team & Roles
 
-- [Emilio Jaramillo] Project Lead
-- [Yasmin Hernández] Designer
-- [Héctor Becerra] Analyst
+Emilio Jaramillo - Project Lead
+
+Yasmin Hernández - Designer
+
+Héctor Becerra - Analyst
 
 ---
 
-## 3. Strategy Phase
+## 3. Strategy
 
-### 3.1 Value Proposition Canvas
+### 3.1. Value Proposition Canvas
 
 A visual representation of what users expect to solve and what the design solution aims to provide. The main pain points identified are the fragmentation of feedback delivery, the lack of criterion-level clarity for students, and the high administrative burden on instructors when evaluating oral presentations. Loop addresses these by centralising rubric-based assessment, surfacing actionable feedback at the criterion level, and enabling instructors to complete evaluations with minimal friction.
 
@@ -67,36 +82,39 @@ A visual representation of what users expect to solve and what the design soluti
 
 ---
 
-### 3.2 UX Personas
+### 3.2. **UX Personas**
 
-Three user archetypes were defined to capture the full range of needs across both sides of the evaluation process:
+*Defined through interviews with instructors and students, these personas capture the two sides of the same evaluation.*
+
+Three user archetypes were defined to cover the full range of needs across both sides of the evaluation process:
 
 - The early-career instructor who prioritises timely and structured feedback delivery
 - The experienced instructor who values student learning over grades and seeks more didactic tools
 - The out-of-town student who depends on prompt, clear feedback to manage her academic performance
 
-#### University instructor: Alan Rodríguez (26, Temuco)
+#### 👥🔹 University instructor: Alan Rodríguez (26, Temuco)
+
 <img width="1920" height="1080" alt="UX Persona — Alan Rodríguez" src="assets/images/Persona1.png" />
 
 > *"As a professor, and a recent student myself, I believe an instructor must deliver grades on time."*
 
----
+#### 👥🔹 University instructor: Roberto Hernández (50, Temuco)
 
-#### University instructor: Roberto Hernández (50, Temuco)
 <img width="1920" height="1080" alt="UX Persona — Roberto Hernández" src="assets/images/Persona2.png" />
 
 > *"As a professor, I believe grades are less relevant than actual learning in the classroom."*
 
----
+#### 👥🔹 University student: Aina Solar (20, Villarrica)
 
-#### University student: Aina Solar (20, Villarrica)
 <img width="1920" height="1080" alt="UX Persona — Aina Solar" src="assets/images/Persona3.png" />
 
 > *"As an out-of-town student, I need my grades and feedback on time because I have very little free time."*
 
+> *These personas guided key design decisions, such as replacing handwritten notes with structured quick notes, weighting the rubric instead of averaging equally, and turning the action plan into practice the student can verify.*
+
 ---
 
-### 3.3 Benchmarking
+### 3.3. Benchmarking
 
 To design an evaluation tool that genuinely improves the feedback loop between instructors and students, it was essential to study existing platforms — both direct competitors in the educational assessment space and indirect references recognised for strong usability patterns.
 
@@ -112,37 +130,57 @@ The goal was to identify what current solutions do well, where they fall short, 
 <img width="1920" height="1080" alt="Benchmarking — Loop" src="assets/images/Benchmark.jpeg" />
 
 Key takeaways for Loop:
+
 - **Adopt** one-tap criterion markers (GoReact) and a grade-then-return workflow with status counters (Google Classroom).
 - **Adapt** rubric presentation as interactive buttons per criterion rather than dense text tables (Campus Virtual), and positive progress feedback without punitive mechanics (Duolingo).
 - **Avoid** dual rating mechanisms that require memorisation, flat image-based rubrics that cannot be scaled or reused, and guilt-driven notifications.
 
 ---
 
-## 4. Scope Phase
+## 4. Scope
 
-### 4.1 Customer Journey Map
-Based on our user personas and benchmark analysis, this Customer Journey Map illustrates the complete evaluation flow for professors using Loop across four main stages (Information Search, Comparison, Booking and Travel)
-By mapping touchpoints against value, barriers, and opportunities, the journey shows how Loop reduces live grading friction and transforms evaluation into a smooth, impactful learning process.
+### 4.1. Customer Journey Map
 
-<img width="1920" height="1080" alt="Customer Jouney Map - Loop" src="assets/images/customer-journey-map.png" />
+Based on our user personas and benchmark analysis, this Customer Journey Map illustrates the complete evaluation flow for instructors using Loop across four main stages. By mapping touchpoints against value, barriers, and opportunities, the journey shows how Loop reduces live grading friction and transforms evaluation into a smooth, impactful learning process.
 
-key journey stages:
-- Information Search: Pre-class rubric setup, criteria customization, and alignment with academic evaluation standards.
-- Comparison: Live presentation scoring in the classroom with fast-input tools to reduce cognitive load.
-- Booking: Professor review and confirmation of scores, followed by transparent, criterion-based feedback publishing to students.
-- Travel: Continuous student performance tracking and long-term learning progress comparison.
+<img width="1920" height="1080" alt="Customer Journey Map — Loop" src="assets/images/customer-journey-map.png" />
 
+Key journey stages:
+
+- **Preparation** — rubric setup, criteria customisation, and alignment with academic evaluation standards before the class.
+- **Live evaluation** — scoring during the presentation with fast-input tools that reduce cognitive load.
+- **Feedback delivery** — instructor review and confirmation of scores, followed by transparent, criterion-based publishing to the student.
+- **Follow-up** — the student acts on the plan, practises, and the next evaluation starts from a verified baseline.
+
+#### 4.1.1. Feedback Stage Interfaces
+
+The third stage is where the loop closes, so it carries the three interfaces that make it work.
+
+**Customer activities**
+
+The instructor scores the presentation while it happens, adding quick notes between criteria. The AI drafts the feedback from those notes, and the instructor reviews it before publishing. The student then reads the results and turns them into an action plan.
+
+<img width="1920" height="1080" alt="Live evaluation — Loop" src="assets/images/hd-live-evaluation.png" />
+
+**Customer goals**
+
+The student needs to know which criteria failed and what to do next, in the same place, without waiting for an email. The results panel puts the grade, the AI summary and the lowest criteria side by side, and the plan translates them into tasks.
+
+<img width="1920" height="1080" alt="Results panel — Loop" src="assets/images/hd-results-panel.png" />
+
+**Touchpoints**
+
+The loop closes on the practice screen: the student records a rehearsal, the AI measures it against the course thresholds, and the practice only counts as verified when the measurable tasks are proven. That result is what unlocks the next presentation.
+
+<img width="1920" height="1080" alt="Practice result — Loop" src="assets/images/hd-practice-result.png" />
 
 ---
 
-## 5. Structure Phase
+## 5. Structure
 
-### 5.1 Navigation Flow
+### 5.1. Navigation Flow
 
-Loop is delivered as **one main flow and two secondary flows**, 20 screens in
-total, every one of them wired in the prototype. The flows share screens instead
-of duplicating them: the evaluation cycle opens the instructor's evaluation list
-and the student's practice plan, and both return to where they started.
+Loop is delivered as **one main flow and two secondary flows**, 20 screens in total, every one of them wired in the prototype. The flows share screens instead of duplicating them: the evaluation cycle opens the instructor's evaluation list and the student's practice plan, and both return to where they started.
 
 | Flow | Role | Screens |
 | --- | --- | --- |
@@ -150,55 +188,26 @@ and the student's practice plan, and both return to where they started.
 | 2 · Create evaluation — secondary | Instructor | `E1` `E2` `E3` `E3b` `E4` `E5` |
 | 3 · Verified practice — secondary | Student | `04` `05` `06` `07` |
 
-#### Flow 1 · Evaluation cycle (main)
-
-The instructor signs in and prepares the session before starting it: `A1 → 01a → 01`.
-During the presentation the rubric produces a live weighted grade while the quick
-notes feed the AI draft (`01 → 01b → 01c`). Publishing returns a delivery
-confirmation (`02a`), and only then the student sees the results (`02`).
-
-From the results panel the student reaches the cycle closure (`03a`). The closure
-stays locked while the action plan is pending, and the verified practice flow is
-the way to complete it. When the verifiable tasks are verified, the closure
-unlocks (`03b`) and **Start Presentation 3** returns to the instructor's
-preparation screen, closing the cycle.
+**Flow 1 · Evaluation cycle.** The instructor signs in and prepares the session before starting it: `A1 → 01a → 01`. During the presentation the rubric produces a live weighted grade while the quick notes feed the AI draft (`01 → 01b → 01c`). Publishing returns a delivery confirmation (`02a`), and only then the student sees the results (`02`). From there the student reaches the cycle closure (`03a`), which stays locked while the action plan is pending, and the verified practice flow is the way to complete it. When the verifiable tasks are verified, the closure unlocks (`03b`) and **Start Presentation 3** returns to the instructor's preparation screen.
 
 <img width="900" alt="Flow 1 · Evaluation cycle" src="./assets/navigation-flow.png" />
 
 Two details of this diagram:
 
-- `A2 → 02` is dashed on purpose: a new student account lands on the results panel
-  because the student home screen is not part of this delivery.
-- Practice enters the cycle twice, from the results panel (`02 → 04`) and from the
-  locked closure (`03a → 04`), and returns through the practice result (`07 → 03b`).
+- `A2 → 02` is dashed on purpose: a new student account lands on the results panel because the student home screen is not part of this delivery.
+- Practice enters the cycle twice, from the results panel (`02 → 04`) and from the locked closure (`03a → 04`), and returns through the practice result (`07 → 03b`).
 
-#### Flow 2 · Create evaluation (secondary)
-
-The evaluation list is the hub of the instructor's work: `01a` and `02a` both
-return to it, and it is where a new evaluation starts. The builder is linear and
-keeps a draft at any point: details (`E2`), rubric (`E3`), add criterion (`E3b`),
-review and publish (`E4`). Publishing produces `E5`, which offers the three exits
-that matter — review what was published, create another, or continue into the live
-session (`E5 → 01a`).
+**Flow 2 · Create evaluation.** The evaluation list is the hub of the instructor's work: `01a` and `02a` both return to it, and it is where a new evaluation starts. The builder is linear and keeps a draft at any point: details (`E2`), rubric (`E3`), add criterion (`E3b`), review and publish (`E4`). Publishing produces `E5`, which offers the three exits that matter — review what was published, create another, or continue into the live session (`E5 → 01a`).
 
 <img width="680" alt="Flow 2 · Create evaluation" src="./assets/create-evaluation-flow.png" />
 
-#### Flow 3 · Verified practice (secondary)
-
-The student starts from the plan (`04`), records the rehearsal (`05`), and the AI
-analyses the audio (`06`). The result (`07`) reports the five measurements —
-duration, pace, pauses, fillers and volume — mapped to the two criteria they can
-evidence, *Tono de voz* and *Manejo del tiempo*. Only the tasks the recording can
-prove count as verified; *practise looking at the audience* stays self-declared.
-The result offers to repeat the practice or to go to the cycle closure (`07 → 03b`).
+**Flow 3 · Verified practice.** The student starts from the plan (`04`), records the rehearsal (`05`), and the AI analyses the audio (`06`). The result (`07`) reports the five measurements — duration, pace, pauses, fillers and volume — mapped to the two criteria they can evidence, *Tono de voz* and *Manejo del tiempo*. Only the tasks the recording can prove count as verified; *practise looking at the audience* stays self-declared.
 
 <img width="520" alt="Flow 3 · Verified practice" src="./assets/verified-practice-flow.png" />
 
 #### Flows left out, and why
 
-Three flows explored in low fidelity were not carried into high fidelity. They are
-designed and documented in Figma, in the section *Fuera de alcance · ON, MT, AV*,
-but deliberately excluded from the delivery:
+Three flows explored in low fidelity were not carried into high fidelity. They are designed and documented in Figma, in the section *Fuera de alcance · ON, MT, AV*, but deliberately excluded from the delivery:
 
 | Excluded flow | Screens | Why |
 | --- | --- | --- |
@@ -206,25 +215,21 @@ but deliberately excluded from the delivery:
 | Schedule a review meeting | `R1`–`R4` | Depends on an academic calendar integration that the project does not build. The student's need is served by the action plan and the verified practice. |
 | Publish availability | `H1`–`H3` | Only exists to feed the previous flow: without meetings there is nothing to schedule against. |
 
-Cutting them keeps the delivery on the flow that carries the value proposition:
-the instructor closes the evaluation faster, and the student leaves with something
-to act on.
+Cutting them keeps the delivery on the flow that carries the value proposition: the instructor closes the evaluation faster, and the student leaves with something to act on.
 
 #### Prototype limitations
 
-Declared on purpose, because the prototype is an interaction model and not a
-product:
+Declared on purpose, because the prototype is an interaction model and not a product:
 
-- The task rows in the action plan still toggle on click, including the verifiable
-  ones. Verification is represented by the practice flow, not enforced on the rows.
+- The task rows in the action plan still toggle on click, including the verifiable ones. Verification is represented by the practice flow, not enforced on the rows.
 - There is no role selector: `A1` enters as instructor and `A2` as student.
 - `A2 → 02` is the only hard jump left, until the student home screen exists.
 
 ---
 
-## 6. Skeleton Phase
+## 6. Skeleton
 
-### 6.1 Low-Fidelity Wireframes
+### 6.1. Low-Fi Wireframes
 
 Low-fidelity wireframes were developed to define the structural skeleton of Loop across the user flows identified in the scope phase. The goal was to distribute information across each screen for both user roles — instructor and student — keeping interaction patterns simple and friction minimal before committing to visual design.
 
@@ -237,10 +242,7 @@ During the skeleton phase six flows were explored:
 5. **Schedule a review meeting** — student-side flow to book a feedback session with the instructor.
 6. **Publish availability** — instructor-side flow to define and publish available time slots.
 
-High fidelity kept the flow that carries the value proposition plus two supporting
-flows, and left three modules out. Each decision is justified in
-[5.1 Navigation Flow](#51-navigation-flow), so the scope reads without opening the
-low-fi file:
+High fidelity kept the flow that carries the value proposition plus two supporting flows, and left three modules out. Each decision is justified in [5.1. Navigation Flow](#51-navigation-flow), so the scope reads without opening the low-fi file:
 
 | Low-fi flow | Delivered in HD |
 | --- | --- |
@@ -252,8 +254,10 @@ low-fi file:
 | 6 · Publish availability | No |
 
 📁 **[Low-Fi Wireframes — Loop (Figma)](https://www.figma.com/design/m44jvVsws0cxG8fcQMYW4v/UX-PROYECTO?node-id=125-2&p=f&t=2IZgIh1wqaPZKGi5-0)**
+Complete set of low-fidelity wireframes for both roles, in the shared Figma workspace.
 
 📄 **[Low-Fi Wireframes — Loop (PDF)](documents/Low-fi%20wireframes.pdf)**
+PDF version of the whole low-fidelity set, with 27 annotated boards.
 
 #### Evaluation cycle · Live evaluation (instructor)
 
@@ -269,5 +273,131 @@ low-fi file:
 
 ---
 
-*Course: User Experience Design | 2026*
+## 7. Surface
 
+### 7.1. Interface Evolution
+
+The high-fidelity interfaces were not a single pass. Between the first class sketches and the delivered prototype the project changed device, narrowed its scope and rebuilt its interaction model.
+
+**From mobile to desktop.** The application was first conceived for mobile. The text density of the screens — notes, rubric, AI summary and action plan on one surface — made that view unviable without sacrificing legibility, so the layout moved to 1440×1024. Typographic hierarchy and legibility were prioritised over portability.
+
+**The rubric grew a scale.** The sketches proposed three levels with faces. The delivered rubric uses four levels with a score and a weighting per criterion, which is what makes a live weighted grade possible.
+
+**The scope was cut to what could be finished.** Chat with the instructor, course and module creation, and meeting scheduling were designed but left out of the delivery; the reasons are in [5.1. Navigation Flow](#51-navigation-flow).
+
+**The interaction model moved into variables.** Component variants that carried their own interactions lost them on every change, so prototype logic was rebuilt in page variables and components kept only their visual states.
+
+The pair below shows the same screen in both fidelities: the low-fi board that fixed the structure, and the interface that the prototype runs on.
+
+<img width="900" alt="Wireframe — Live Evaluation" src="assets/images/wireframe-live-evaluation.png" />
+
+<img width="900" alt="High definition — Live Evaluation" src="assets/images/hd-live-evaluation.png" />
+
+---
+
+### 7.2. Results of the Expert Review
+
+The prototype was reviewed by the course's expert panel at the end of the first delivery. The evaluation found a prototype that was structurally sound but that did not yet prove its own premise. The relevant problems and what was changed are listed below.
+
+| **Problem** | **Solution** |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| The flows jumped between roles and contexts: signing in dropped the instructor into a class already in progress, and publishing jumped straight into the student's results. | Two bridge screens. `01a` prepares the session — rubric loaded, notes for the AI, waiting room with the session code, and the order of the class. `02a` confirms what was published, with the per-criterion scores and the delivery status. Every entrance to the live class and to the results panel was rewired through them. |
+
+<img width="900" alt="Preparation screen" src="assets/images/hd-preparation.png" />
+
+| **Problem** | **Solution** |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| The cycle could be closed without proving the practice: the action plan let every task be ticked by hand. | The verified practice flow (`04`–`07`). The student records a rehearsal, the AI measures five metrics against the course thresholds, and only the tasks the recording can prove are verified. The closure stays locked until the plan is confirmed. |
+
+<img width="900" alt="Practice result screen" src="assets/images/hd-practice-result.png" />
+
+| **Problem** | **Solution** |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| Components were clipped and frames kept wrong auto-layout sizes, so screens looked broken at the edges. | The affected components and frames were rebuilt with content-hugging sizes and correct constraints, and the whole deck was re-exported from the corrected file. |
+
+| **Problem** | **Solution** |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| The scope was too wide: six flows in low fidelity, none of them finished. | Three flows delivered in high fidelity — 20 screens, every one wired — and the other three modules documented in Figma with their justification written down. |
+
+| **Problem** | **Solution** |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| AI usage could not be traced screen by screen. | [`AI_USAGE_LOG.md`](./AI_USAGE_LOG.md): an artifact inventory and at least three reasoned decisions per assisted artifact, plus the artifacts declared as the team's own production. |
+
+> [!NOTE]
+> The review also proposed a third closure screen to smooth the transition into the next class. It was rejected: it duplicated the closure state. Routing the closure into the preparation screen keeps a single source of truth.
+
+---
+
+### 7.3. High Definition Interfaces
+
+After the iterations above, the final high-fidelity interfaces for **Loop** are the ones the prototype runs on. They were built with components for the shared elements — header, buttons, rubric options, task rows, badges — and with prototype logic in variables, so the same screen can show different states without duplicating frames.
+
+But the question that matters is not whether the screens look finished:
+
+> **Does this prototype actually close the feedback loop?**
+
+Revisiting our UX personas, we can now answer:
+
+👥🔹 **Alan Rodríguez** scores a presentation with one tap per criterion, sees the weighted grade move as he scores, and publishes the AI-drafted feedback in the same session — which is the only way he manages to return grades on time.
+
+👥🔹 **Roberto Hernández** can point the student to the criteria that scored lowest and to a plan that has to be proven with practice, so the grade stops being the end of the conversation and becomes the start of the next presentation.
+
+👥🔹 **Aina Solar** opens the results panel, reads which criteria failed and what to do, records a rehearsal, and sees the measurements against the course thresholds. Her next presentation starts from a verified baseline instead of a promise.
+
+Below are the resources linked to the final high-fidelity interface designs:
+
+- 📁 **[Hi-Fi Interfaces Workspace — Loop (Figma)](https://www.figma.com/design/m44jvVsws0cxG8fcQMYW4v/UX-PROYECTO?node-id=43-4)**
+  Final high-fidelity interfaces, with the three delivered flows, the components page and the out-of-scope modules.
+- 📄 **[Hi-Fi Interfaces — Loop (PDF)](documents/Loop-High-Fidelity-Interfaces.pdf)**
+  Full deck of the final interfaces: 20 screens across the three flows, plus the navigation diagram of each flow.
+- 📘 **[AI Usage Log](./AI_USAGE_LOG.md)**
+  The mandatory declaration of what the AI assisted, how, and with which decisions.
+
+<img width="900" alt="High definition — Preparation" src="assets/images/hd-preparation.png" />
+
+---
+
+## 8. Annex
+
+This section provides direct access to all detailed PDF documents organized by project phase and section. Each document contains the complete material supporting the design process.
+
+### 1–2. Introduction and Team
+- 📄 **[User Personas — Loop (English)](documents/User_Personas_English.pdf)**
+  Complete user personas with profiles, needs and behaviours.
+- 📄 **[User Personas — Loop (Spanish)](documents/User%20Personas.pdf)**
+  The same personas in Spanish, as they were produced for the course.
+
+### 3. Strategy Documents
+- 📄 **[Benchmarking Analysis — Loop](documents/Benchmarking-Loop.pdf)**
+  Competitive analysis and the patterns adopted, adapted or avoided.
+
+### 4. Scope Documents
+- 📄 **[Customer Journey Map — Loop](documents/customer-journey-map-loop.pdf)**
+  Journey mapping across the four stages, with touchpoints, barriers and opportunities.
+
+### 5. Structure Documents
+- The navigation flow lives in this document, in [5.1. Navigation Flow](#51-navigation-flow), with one diagram per delivered flow.
+
+### 6. Skeleton Documents
+- 📄 **[Low-Fi Wireframes — Loop](documents/Low-fi%20wireframes.pdf)**
+  Complete low-fidelity set, with 27 annotated boards across the six explored flows.
+- 📄 **[Hand sketches — Loop](documents/bocetos/01-bocetos-hector-becerra.pdf)**
+  The originals produced in class, kept as the record of the mobile-first exploration.
+
+### 7. Surface Documents
+- 📄 **[Hi-Fi Interfaces — Loop](documents/Loop-High-Fidelity-Interfaces.pdf)**
+  Final interfaces, one page per screen, plus the navigation diagram of each flow.
+
+---
+
+## 9. AI Usage Log
+
+The course's AI policy requires declaring every artifact that received AI assistance, the tool and model used, and a decision trace per artifact. That declaration is kept in a separate annex so it can be read without the rest of the documentation:
+
+📘 **[AI Usage Log — Loop](./AI_USAGE_LOG.md)**
+
+It covers the scope of the assistance (prototype logic only: variables, interactions and states on screens designed by the team), the artifact inventory, at least three reasoned decisions per assisted artifact, the artifacts produced without AI assistance, and the assisted internal analysis that is not delivered.
+
+---
+
+*Course: User Experience Design | 2026*
