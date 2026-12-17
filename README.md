@@ -21,7 +21,7 @@ A UX design project focused on standardizing and streamlining the oral presentat
   - [6.1. Low-Fi Wireframes](#61-low-fi-wireframes)
 - [7. Surface](#7-surface)
   - [7.1. Interface Evolution](#71-interface-evolution)
-  - [7.2. Results of the Expert Review](#72-results-of-the-expert-review)
+  - [7.2. Changes from the Course Instructor's Feedback](#72-changes-from-the-course-instructors-feedback)
   - [7.3. High Definition Interfaces](#73-high-definition-interfaces)
 - [8. Annex](#8-annex)
 - [9. AI Usage Log](#9-ai-usage-log)
@@ -295,9 +295,9 @@ The pair below shows the same screen in both fidelities: the low-fi board that f
 
 ---
 
-### 7.2. Results of the Expert Review
+### 7.2. Changes from the Course Instructor's Feedback
 
-The prototype was reviewed by the course's expert panel at the end of the first delivery. The evaluation found a prototype that was structurally sound but that did not yet prove its own premise. The relevant problems and what was changed are listed below.
+After the first delivery, the course instructor reviewed the prototype and left his comments on it. He found a prototype that was structurally sound but that did not yet prove its own premise. Those comments are what drove the round of improvements documented below: each row pairs what the instructor pointed out with what changed in the prototype.
 
 | **Problem** | **Solution** |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
@@ -310,6 +310,8 @@ The prototype was reviewed by the course's expert panel at the end of the first 
 | The cycle could be closed without proving the practice: the action plan let every task be ticked by hand. | The verified practice flow (`04`–`07`). The student records a rehearsal, the AI measures five metrics against the course thresholds, and only the tasks the recording can prove are verified. The closure stays locked until the plan is confirmed. |
 
 <img width="900" alt="Practice result screen" src="assets/images/hd-practice-result.png" />
+
+<img width="900" alt="Practice recording screen" src="assets/images/hd-practice-recording.png" />
 
 | **Problem** | **Solution** |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
@@ -324,7 +326,7 @@ The prototype was reviewed by the course's expert panel at the end of the first 
 | AI usage could not be traced screen by screen. | [`AI_USAGE_LOG.md`](./AI_USAGE_LOG.md): an artifact inventory and at least three reasoned decisions per assisted artifact, plus the artifacts declared as the team's own production. |
 
 > [!NOTE]
-> The review also proposed a third closure screen to smooth the transition into the next class. It was rejected: it duplicated the closure state. Routing the closure into the preparation screen keeps a single source of truth.
+> The instructor also suggested a third closure screen to smooth the transition into the next class. It was not adopted: it duplicated the closure state. Routing the closure into the preparation screen keeps a single source of truth.
 
 ---
 
