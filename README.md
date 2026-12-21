@@ -22,7 +22,8 @@ A UX design project focused on standardizing and streamlining the oral presentat
 - [7. Surface](#7-surface)
   - [7.1. Interface Evolution](#71-interface-evolution)
   - [7.2. Changes from the Course Instructor's Feedback](#72-changes-from-the-course-instructors-feedback)
-  - [7.3. High Definition Interfaces](#73-high-definition-interfaces)
+  - [7.3. Results of the Heuristic Evaluation](#73-results-of-the-heuristic-evaluation)
+  - [7.4. High Definition Interfaces](#74-high-definition-interfaces)
 - [8. Annex](#8-annex)
 - [9. AI Usage Log](#9-ai-usage-log)
 
@@ -180,15 +181,15 @@ The loop closes on the practice screen: the student records a rehearsal, the AI 
 
 ### 5.1. Navigation Flow
 
-Loop is delivered as **one main flow and two secondary flows**, 20 screens in total, every one of them wired in the prototype. The flows share screens instead of duplicating them: the evaluation cycle opens the instructor's evaluation list and the student's practice plan, and both return to where they started.
+Loop is delivered as **one main flow and two secondary flows**, 22 screens in total, every one of them wired in the prototype. The flows share screens instead of duplicating them: the evaluation cycle opens the instructor's evaluation list and the student's practice plan, and both return to where they started.
 
 | Flow | Role | Screens |
 | --- | --- | --- |
-| 1 · Evaluation cycle — main | Instructor → student → instructor | `A1` `A2` `01a` `01` `01b` `01c` `02a` `02` `03a` `03b` |
+| 1 · Evaluation cycle — main | Instructor → student → instructor | `A1` `A2` `01a` `01` `01b` `01c` `01d` `02a` `02` `03a` `03b` `03c` |
 | 2 · Create evaluation — secondary | Instructor | `E1` `E2` `E3` `E3b` `E4` `E5` |
 | 3 · Verified practice — secondary | Student | `04` `05` `06` `07` |
 
-**Flow 1 · Evaluation cycle.** The instructor signs in and prepares the session before starting it: `A1 → 01a → 01`. During the presentation the rubric produces a live weighted grade while the quick notes feed the AI draft (`01 → 01b → 01c`). Publishing returns a delivery confirmation (`02a`), and only then the student sees the results (`02`). From there the student reaches the cycle closure (`03a`), which stays locked while the action plan is pending, and the verified practice flow is the way to complete it. When the verifiable tasks are verified, the closure unlocks (`03b`) and **Start Presentation 3** returns to the instructor's preparation screen.
+**Flow 1 · Evaluation cycle.** The instructor signs in and prepares the session before starting it: `A1 → 01a → 01`. During the presentation the rubric produces a live weighted grade while the quick notes feed the AI draft (`01 → 01b → 01c`). Publishing asks for confirmation first (`01d`), returns a delivery confirmation that can still be undone (`02a`), and only then the student sees the results (`02`). From there the student reaches the cycle closure (`03a`), which stays locked while the action plan is pending, and the verified practice flow is the way to complete it. When the verifiable tasks are verified, the closure unlocks (`03b`) and **Start Presentation 3** returns to the instructor's preparation screen. A student who did not manage a task can say so (`03c`): the closure lets her continue, and the instructor sees the pending task in `01a`.
 
 <img width="900" alt="Flow 1 · Evaluation cycle" src="./assets/navigation-flow.png" />
 
@@ -224,6 +225,7 @@ Declared on purpose, because the prototype is an interaction model and not a pro
 - The task rows in the action plan still toggle on click, including the verifiable ones. Verification is represented by the practice flow, not enforced on the rows.
 - There is no role selector: `A1` enters as instructor and `A2` as student.
 - `A2 → 02` is the only hard jump left, until the student home screen exists.
+- In `01c`, editing and adding tasks work, but removing a task (✕) only communicates the action. The added task stays visible until the prototype is restarted (**R** in Present), and `01d` always summarises three tasks.
 
 ---
 
@@ -326,11 +328,80 @@ After the first delivery, the course instructor reviewed the prototype and left 
 | AI usage could not be traced screen by screen. | [`AI_USAGE_LOG.md`](./AI_USAGE_LOG.md): an artifact inventory and at least three reasoned decisions per assisted artifact, plus the artifacts declared as the team's own production. |
 
 > [!NOTE]
-> The instructor also suggested a third closure screen to smooth the transition into the next class. It was not adopted: it duplicated the closure state. Routing the closure into the preparation screen keeps a single source of truth.
+> The instructor also suggested a third closure screen to smooth the transition into the next class. It was not adopted: it duplicated the closure state. Routing the closure into the preparation screen keeps a single source of truth. The `03c` added later is not that screen: it is the closure state for a task the student did not reach, introduced by the heuristic evaluation (see [7.3](#73-results-of-the-heuristic-evaluation)).
 
 ---
 
-### 7.3. High Definition Interfaces
+### 7.3. Results of the Heuristic Evaluation
+
+In December 2026 a peer team from the course ran a heuristic evaluation of Loop against Nielsen's ten usability heuristics. Three evaluators listed problems independently over the delivered prototype and the low-fi boards, and consolidated them into **15 findings**, each rated by severity and frequency (criticality = average severity + average frequency, out of 8).
+
+Not every finding called for a change. Each one was checked against the current Figma file and the delivery scope before deciding what to do with it:
+
+| Outcome | Findings | What it means |
+| --- | --- | --- |
+| Fixed in the prototype | P12, P7, P13, P1 | The problem was real, inside the delivered flows, and fixable without changing the scope. |
+| Already addressed | P5, part of P1, P2, P3 | P5 is answered by the verified practice flow. The icon complaints (eye, remove, grey squares) do not reproduce in the current file. |
+| Kept by design | P8, P4, P15, P6 | A deliberate trade-off, explained below. |
+| Outside the delivery | P14, P9, P10, P11 | They target meetings, availability and instructor onboarding, the modules excluded in [5.1](#51-navigation-flow). |
+
+The fixes are detailed below, from highest to lowest criticality.
+
+---
+
+| **Problem** | **Solution** |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| **P12 · H5 Error prevention · criticality 7.33.** «Publicar a Aina» sent the grade and the AI feedback to the student in one click, with no confirmation and no way to take it back. A wrong rubric level would reach the student unchecked. | A confirmation step (`01d`) summarises what is about to be published — final grade, criteria evaluated, action-plan tasks, reviewed summary — with **Volver a revisar** and **Confirmar y publicar**. After publishing, `02a` offers **Deshacer publicación**, which returns the feedback to review. |
+
+<img width="900" alt="Publish confirmation" src="assets/images/he-publish-confirmation.png" />
+
+---
+
+| **Problem** | **Solution** |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| **P7 · H3 User control and freedom · criticality 6.00**, together with **P5 · H1 Visibility of system status · 6.33.** The closure modal only accepted «Confirmado»: a student who had not finished a task was either blocked or pushed to declare something false, and the instructor never learned what was actually done. | The locked closure (`03a`) adds **No alcancé a hacerla**. It leads to `03c`, where the task is marked as *not reached*, the student can still start Presentation 3 or choose **Mejor la practico ahora**, and the instructor's preparation screen (`01a`) lists the task that was left pending. Verifiable tasks still need a recorded practice: being honest about a pending task never counts as having done it. |
+
+<img width="900" alt="Closure with a task not reached" src="assets/images/he-closure-not-reached.png" />
+
+> [!IMPORTANT]
+> The original closure blocked the student on purpose (Poka-Yoke). It was relaxed rather than removed: the cycle still records whether each task was verified, confirmed or not reached, so the block became transparency towards the instructor.
+
+---
+
+| **Problem** | **Solution** |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| **P13 · H3 User control and freedom · criticality 5.67.** The review drawer said the plan could be edited, but the AI-suggested tasks could only be removed. The instructor could not correct a badly worded task or add one the AI missed. | Each suggested task now has an edit state (✏️ to edit, ✓ to finish), and **Agregar tarea** adds a task written by the instructor. The hint text says what is possible: edit, remove or add. The AI proposes; the instructor decides. |
+
+<img width="900" alt="Editable action plan" src="assets/images/he-action-plan-editing.png" />
+
+---
+
+| **Problem** | **Solution** |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| **P1 · H2 Match between system and the real world · criticality 5.33.** «Continuar con cuenta institucional» and «Correo institucional» did not explain that one uses the university login and the other a Loop password. | The sign-in and sign-up screens name both paths in the user's words: **Entrar con tu cuenta de la universidad** (with the hint *usa el mismo usuario y clave de tu portal universitario*) or **tu correo y contraseña de Loop**. The term SSO was avoided on purpose: Roberto would not recognise it. |
+
+<img width="900" alt="Sign-in wording" src="assets/images/he-sign-in-wording.png" />
+
+---
+
+#### Findings kept by design
+
+> [!NOTE]
+> **P8 · Level descriptors in the live rubric (7.00).** The live rubric shows the level name, its points and a one-line summary per criterion; the full descriptors are written in the rubric builder (`E3b`). Showing four descriptors per criterion during the presentation would bring back the cognitive load that one-tap scoring removes, so the trade-off was kept.
+
+> [!NOTE]
+> **P4 and P15 · No way home and no global menu (6.00 and 6.67).** The delivery covers three flows, not the whole application: the student home, the course list and a global menu are outside it. Every screen states where the user is in the header, and every flow ends in an explicit exit. A role-based global menu is the first item for a next iteration.
+
+> [!NOTE]
+> **P6 · No error states in access (4.67).** Wrong password, non-institutional email and a university login failure are not modelled. The prototype documents the happy path of access; error states are declared as pending.
+
+#### Next step: measure it
+
+The evaluation also proposed a usability test that has not been run yet: **task completion rate** for creating and publishing an evaluation, **time-based efficiency** for scoring one student, and the **System Usability Scale (SUS)**, with five instructors and five students, aiming at a SUS of 68 or more for both groups. No SUS score is reported here because none was measured.
+
+---
+
+### 7.4. High Definition Interfaces
 
 After the iterations above, the final high-fidelity interfaces for **Loop** are the ones the prototype runs on. They were built with components for the shared elements — header, buttons, rubric options, task rows, badges — and with prototype logic in variables, so the same screen can show different states without duplicating frames.
 
@@ -351,7 +422,7 @@ Below are the resources linked to the final high-fidelity interface designs:
 - 📁 **[Hi-Fi Interfaces Workspace — Loop (Figma)](https://www.figma.com/design/m44jvVsws0cxG8fcQMYW4v/UX-PROYECTO?node-id=43-4)**
   Final high-fidelity interfaces, with the three delivered flows, the components page and the out-of-scope modules.
 - 📄 **[Hi-Fi Interfaces — Loop (PDF)](documents/Loop-High-Fidelity-Interfaces.pdf)**
-  Full deck of the final interfaces: 20 screens across the three flows, plus the navigation diagram of each flow.
+  Full deck of the final interfaces: 22 screens across the three flows, including the changes from the heuristic evaluation, plus the navigation diagram of each flow.
 - 📘 **[AI Usage Log](./AI_USAGE_LOG.md)**
   The mandatory declaration of what the AI assisted, how, and with which decisions.
 

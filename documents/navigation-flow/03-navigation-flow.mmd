@@ -19,10 +19,12 @@ flowchart TB
   L1["01 · Live evaluation"]
   L2["01b · Generating AI feedback"]
   L3["01c · AI feedback review"]
+  D1["01d · Confirm publishing"]
   P2["02a · Feedback sent"]
   S2["02 · Results panel"]
   C1["03a · Closure · Locked"]
   C2["03b · Closure · Enabled"]
+  C3["03c · Closure · Task not reached"]
   X2(["Flow 2 · Create evaluation"])
   X3(["Flow 3 · Verified practice"])
 
@@ -40,17 +42,24 @@ flowchart TB
   L2 -->|"Finish & next"| L1
   L3 -->|"Regenerate"| L2
   L3 -->|"Keep evaluating"| L1
-  L3 -->|"Publish"| P2
+  L3 -->|"Publish"| D1
+  D1 -->|"Back to review"| L3
+  D1 -->|"Confirm and publish"| P2
 
   P2 -->|"View student panel"| S2
   P2 -->|"Continue evaluation"| L1
   P2 -->|"Back to my evaluations"| X2
+  P2 -->|"Undo publishing"| L3
 
   S2 -->|"Next: Oct 28"| C1
   S2 -->|"Practise"| X3
   C1 -->|"Review feedback"| S2
   C1 -->|"Practise"| X3
   C1 -->|"Start presentation 3"| P1
+  C1 -->|"Not reached"| C3
+  C3 -->|"Practise now"| X3
+  C3 -->|"Review feedback"| S2
+  C3 -->|"Start presentation 3"| P1
   C2 -->|"Review feedback"| S2
   C2 -->|"Start presentation 3"| P1
   X3 -->|"Go to cycle closure"| C2
@@ -61,6 +70,6 @@ flowchart TB
   classDef externo fill:#ffffff,stroke:#94a3b8,stroke-width:1.5px,stroke-dasharray:4 3,color:#475569
 
   class A1,A2 acceso
-  class P1,L1,L2,L3,P2,C1,C2 docente
+  class P1,L1,L2,L3,D1,P2,C1,C2,C3 docente
   class S2 estudiante
   class X2,X3 externo
