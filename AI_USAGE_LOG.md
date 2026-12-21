@@ -74,6 +74,7 @@ Evidence: original PDFs in `documents/bocetos/` and the `Lo-fi Wireframes` page.
 | HD-05 | Access (`A1`, `A2`) | Yes | Prototype logic (variables, interactions, states) |
 | HD-06 | Verified practice (`04`–`07`) | Yes | Prototype logic (variables, interactions, states) |
 | HD-07 | Bridge screens (`01a`, `02a`) | Yes | Prototype logic (variables, interactions, states) |
+| HD-08 | Heuristic evaluation fixes (`01d`, `03c`, `01c`, `A1`, `A2`, `01a`, `02a`) | Yes | Triage support, screen construction and prototype wiring; the team decided which findings to fix, defend or leave out |
 | SYS-01 | Components and variables | Yes | Prototype logic (variables, interactions, states) |
 | BOC-01 | Hand sketches (class) | No | — |
 | RES-01 | Research, benchmark, personas | No | — |
@@ -185,6 +186,21 @@ The written decision is the main evidence; the screenshot is reinforcement, not 
 | 4 | Re-point "Finish & next" to the next evaluation in the list | Corrected | It was a defect rather than a seam: finishing one student's evaluation landed on that student's results instead of the next student. |
 
 **Evidence:** final frame screenshot (optional).
+
+### HD-08 · Heuristic evaluation fixes (`01d`, `03c`, `01c`, `A1`, `A2`, `01a`, `02a`)
+
+**General instruction:** Review the 15 findings of the peer heuristic evaluation against the current prototype, separate what is really critical from what is defensible, and apply the fixes inside the delivered flows.
+**What the AI produced:** A triage of the 15 findings and the screens and interactions for P12, P13, P1 and P7; for P7 it presented two options and the team chose one.
+
+| # | Team decision | Outcome | Rationale |
+| --- | --- | --- | --- |
+| 1 | Fix only P12, P7, P13 and P1; defend P8, P4, P15 and P6; leave P14, P9, P10 and P11 out | Accepted | Each finding was checked against the current file and the delivery scope, not only by its criticality score. Four of them target modules already excluded in §5.1, and three icon complaints did not reproduce in the current file. |
+| 2 | Publish confirmation as a full screen with a scrim (`01d`) plus "Undo" in `02a` | Accepted | It follows the evaluators' proposal and the existing modal pattern of the file; a native overlay could not get a dimmed background through the API. |
+| 3 | "No alcancé" lets the student continue instead of keeping the hard block | Accepted | The AI presented two options: keep the Poka-Yoke block and add only an exit, or let the student continue and show the pending task to the instructor in `01a`. The team chose the second: honest data is worth more than a block that pushes students to lie. |
+| 4 | Sign-in wording in the user's terms, without the word "SSO" | Accepted | The finding was about H2, so the fix uses the words a user already knows ("cuenta de la universidad", "contraseña de Loop"); Roberto, the persona least familiar with technology, would not recognise "SSO". |
+| 5 | The new `03c` is a closure state, not the bridge screen rejected in HD-07 | Accepted | It does not duplicate `03a`/`03b`: it records a task that was not reached, which no other screen represented. |
+
+**Evidence:** the peer evaluation document (Taller 5, 9 December 2026); README §7.3; screens `01d` and `03c` in the PDF deck.
 
 ### SYS-01 · Components and variables
 
