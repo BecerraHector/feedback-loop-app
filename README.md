@@ -2,6 +2,10 @@
 
 A UX design project focused on standardizing and streamlining the oral presentation evaluation process, enabling instructors to deliver structured feedback efficiently and students to act on it meaningfully.
 
+▶️ **[Open the interactive prototype (Figma)](https://www.figma.com/proto/m44jvVsws0cxG8fcQMYW4v/UX-PROYECTO?page-id=43%3A4&node-id=261-856&starting-point-node-id=261%3A856&scaling=scale-down)** — starts at the login of the main flow, the evaluation cycle.
+
+📁 **[Open the Figma project](https://www.figma.com/design/m44jvVsws0cxG8fcQMYW4v/UX-PROYECTO?node-id=43-4)** — final high-fidelity screens, organised by flow.
+
 ## Index
 
 - [1. Introduction](#1-introduction)
